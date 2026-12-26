@@ -5,6 +5,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic
 
 @[expose] public section
 
