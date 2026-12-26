@@ -1,7 +1,6 @@
 module
 
 public import EvasiveGraphThresholds.Defs
-public import Mathlib.Tactic
 
 @[expose] public section
 
@@ -435,7 +434,10 @@ lemma threshold_sum {α : Type} [DecidableEq α]
     by_cases h : t.card = k
     · simp [h]
     · have hi : (k < t.card + 1) ↔ (k < t.card) := by omega
-      rw [if_neg h, hi, sub_self]
+      by_cases hl : k < t.card
+      · rw [if_neg h, if_pos hl, if_pos (hi.mpr hl), sub_self]
+      · have hr : ¬ k < t.card + 1 := fun hp => hl (hi.mp hp)
+        rw [if_neg h, if_neg hl, if_neg hr, sub_self]
   have hf : r.powerset.filter (fun t => t.card = k) = r.powersetCard k := by
     ext t
     simp [Finset.mem_powersetCard]
@@ -491,6 +493,7 @@ theorem edge_profile_dvd (n : ℕ) (P : SimpleGraph (Fin n) → Prop)
   refine Finset.sum_congr rfl ?_
   intro t _
   rw [Finset.empty_union]
+  change z ^ t.card * (if P (graphOf t) then (1 : ℤ) else 0) = _
   by_cases hp : P (graphOf t)
   · rw [if_pos hp, if_pos ((hT _).mpr hp)]
   · have hn : ¬ T.eval (graphOf t) = true :=
@@ -529,6 +532,9 @@ theorem edge_threshold_isEvasive (n k : ℕ) (hk : k < n.choose 2) :
   refine Finset.sum_congr rfl ?_
   intro t ht
   have he := pairCount_graphOf t ht
+  change _ = (-1 : ℤ) ^ t.card *
+    (@ite ℤ (k < pairCount (graphOf t))
+      (Classical.propDecidable _) 1 0)
   by_cases h : k < t.card
   · have hp : k < pairCount (graphOf t) := by rwa [he]
     rw [if_pos h, if_pos hp]
