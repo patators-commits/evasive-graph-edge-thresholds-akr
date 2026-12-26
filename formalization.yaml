@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Decision-Tree Polynomial Divisibility and Universal Evasiveness of Edge-Count Threshold Graph Properties"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving that any adaptive edge-query decision tree of depth d computing a graph property P on n vertices forces (1 + z)^(C(n, 2) - d) to divide the edge-enumerator polynomial of P in Z[z], establishing full C(n, 2) evasiveness whenever the alternating Euler characteristic sum is nonzero and for every nontrivial edge-threshold property k < |E(G)|.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["cs.CC", "math.CO"]
+  msc2020: ["68Q17", "05C85"]
+
+sources:
+  - title: "On the Time Required to Recognize Properties of Graphs: A Problem"
+    authors:
+      - "Arnold L. Rosenberg"
+    id: "https://doi.org/10.1145/1008304.1008305"
+    type: "paper"
+    location: "ACM SIGACT News, Vol. 5, No. 4, pp. 15-16, 1973"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Proves the decision-tree (1 + z)^(C(n, 2) - d) polynomial divisibility law, alternating-sum evasiveness, and universal edge-threshold evasiveness."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4.37.1 formalization of AanderaaKarpRosenbergConjecture.edge_profile_dvd, AanderaaKarpRosenbergConjecture.isEvasive_of_signed_sum, AanderaaKarpRosenbergConjecture.edge_threshold_isEvasive using zero sorry,
+    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Subcube algebraic divisibility over Z[z] evaluated at z = -1 combined with binomial alternating identities.
+      cost:
+        wall_time: "35 minutes"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 64 GB comparator worker"
+      prompting_notes: "Clean-room specification audit paired with multi-agent invariant construction."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "None: directly formalizes the exact definitions of the underlying research specification."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via frozen specification guard and 3-kernel lake comparator (Lean v4.37.1, NanoDa, con-ron)."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Algebraic divisibility (1 + z)^(C(n, 2) - depth) for adaptive edge decision trees"
+      lean: "AanderaaKarpRosenbergConjecture.edge_profile_dvd"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof over Z."
+    - source: "Nonzero alternating signed-sum criterion for full C(n, 2) evasiveness"
+      lean: "AanderaaKarpRosenbergConjecture.isEvasive_of_signed_sum"
+      module: "Solution"
+      status: "proved"
+      note: "Evaluates edge_profile_dvd at z = -1."
+    - source: "Universal evasiveness of all nontrivial edge-count threshold properties"
+      lean: "AanderaaKarpRosenbergConjecture.edge_threshold_isEvasive"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof for all 0 <= k < C(n, 2)."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, Google DeepMind FormalConjectures, leanprover/comparator, and the Palomar Registry maintainers."

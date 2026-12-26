@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AanderaaKarpRosenbergConjecture.edge_profile_dvd",
+    "AanderaaKarpRosenbergConjecture.isEvasive_of_signed_sum",
+    "AanderaaKarpRosenbergConjecture.edge_threshold_isEvasive"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
